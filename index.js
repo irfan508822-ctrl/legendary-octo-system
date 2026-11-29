@@ -154,8 +154,8 @@ if (TELEGRAM_BOT_TOKEN && TELEGRAM_BOT_TOKEN !== "YOUR_TELEGRAM_BOT_TOKEN_HERE")
 
 if (tgBot) {
     tgBot.on('polling_error', err => {
-        // Quietly suppress transient network fetch drops (ISPN/DNS timeouts)
-        if (err?.message?.includes('EFATAL') || err?.message?.includes('fetch failed') || err?.message?.includes('ETIMEDOUT')) {
+        // Quietly suppress transient network fetch drops and 409 conflicts during rolling restarts
+        if (err?.message?.includes('EFATAL') || err?.message?.includes('fetch failed') || err?.message?.includes('ETIMEDOUT') || err?.message?.includes('409 Conflict')) {
             return;
         }
         console.error(`⚠️ Telegram polling notice: ${err.message}`);
