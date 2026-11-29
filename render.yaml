@@ -1,5 +1,5 @@
 services:
-  - type: worker
+  - type: web
     name: whatsapp-auto-responder-bot
     env: docker
     dockerfilePath: ./Dockerfile
@@ -8,4 +8,4 @@ services:
       - key: TELEGRAM_BOT_TOKEN
         sync: false
       - key: TELEGRAM_ADMIN_ID
-        value: "7507173935"
+        value: "9395316270"
