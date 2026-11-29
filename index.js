@@ -596,6 +596,7 @@ function getReply1CardText(tgId) {
     const videoStatus  = (u.video1 && fs.existsSync(path.join(filesDir, u.video1))) ? '✅ Set' : '❌ Not set';
     const voiceStatus  = (u.voice1 && fs.existsSync(path.join(filesDir, u.voice1))) ? '✅ Set' : '❌ Not set';
     const apkStatus    = (u.apk1 && fs.existsSync(path.join(filesDir, u.apk1))) ? '✅ Set' : '❌ Not set';
+    const creditStatus = `💎 Credits Remaining: *${u.credits}*`;
 
     return `⚡ *Auto Spreading Bot — Personal Control Panel* ⚡\n` +
         `WhatsApp Status: *${waStatus}${waNumDisplay}*\n` +
